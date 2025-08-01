@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background: #f9f9f9;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header and Footer */
+.header,
+.footer {
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.header {
+  background: #3cc;
+}
+
+.footer {
+  background: #f90;
+}
+
+/* Base Flex Rows */
+.top,
+.middle,
+.bottom {
+  display: flex;
+  gap: 10px;
+}
+
+/* Section Styling */
+.hero {
+  background: #d9c9ec;
+  padding: 20px;
+}
+
+.main-content {
+  background: #f9c540;
+  padding: 20px;
+}
+
+.sidebar {
+  background: #98c379;
+  padding: 20px;
+}
+
+.extra-content {
+  background: #888;
+  color: white;
+  padding: 20px;
+}
+
+.related-images {
+  background: #4caf50;
+  color: white;
+  padding: 20px;
+}
+
+.related-posts {
+  background: #f9c9e0;
+  padding: 20px;
+}
+
+/* Default Layout: Large Screens (≥1025px) */
+@media (min-width: 1025px) {
+  .top {
+    flex-direction: row;
+  }
+
+  .hero {
+    flex: 1;
+  }
+
+  .main-content {
+    flex: 2;
+  }
+
+  .middle {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+
+  .extra-content {
+    flex: 2;
+  }
+
+  .bottom {
+    flex-direction: row;
+  }
+
+  .related-images {
+    flex: 2;
+  }
+
+  .related-posts {
+    flex: 1;
+  }
+}
+
+/* Medium Screens (600px–1024px) */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .top,
+  .middle,
+  .bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero,
+  .main-content,
+  .sidebar,
+  .extra-content,
+  .related-images,
+  .related-posts {
+    flex: 1 1 100%;
+  }
+
+  .main-content,
+  .extra-content,
+  .related-images {
+    flex: 2 1 100%;
+  }
+
+  .top .hero,
+  .top .main-content {
+    flex: 1 1 50%;
+  }
+
+  .middle .sidebar,
+  .middle .extra-content {
+    flex: 1 1 50%;
+  }
+
+  .bottom .related-images,
+  .bottom .related-posts {
+    flex: 1 1 50%;
+  }
+}
+
+/* Small Screens (<600px): Stack Everything */
+@media (max-width: 599px) {
+  .top,
+  .middle,
+  .bottom {
+    flex-direction: column;
+  }
+
+  .hero,
+  .main-content,
+  .sidebar,
+  .extra-content,
+  .related-images,
+  .related-posts {
+    flex: 1 1 100%;
+  }
+}
